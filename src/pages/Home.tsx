@@ -192,7 +192,7 @@ export default function Home() {
             <SectionHead id="advantage-title" label="The DRUAXIS advantage" title="Multi-disciplinary expertise. Real business impact." text="A seasoned team combining manufacturing domain knowledge, financial leadership, MNC-grade analytics, and legal expertise to solve complex business challenges end-to-end." />
           </div>
           <div className="advantage-details">
-            <ul className="advantage-expertise">
+            <ul className="home-advantage-expertise">
               {expertiseAreas.map(({ title, description, icon: Icon }) => (
                 <li className="home-reveal-item" key={title}><Icon size={28} strokeWidth={1.8} aria-hidden="true" /><h3>{title}</h3><p>{description}</p></li>
               ))}
