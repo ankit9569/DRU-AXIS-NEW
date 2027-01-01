@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, MoveUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check, MoveUpRight } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { faqs, illustrativeCases, industries, processSteps, services } from "../data";
 import { Button, Card, Eyebrow, SectionTitle } from "./ui";
@@ -28,8 +29,50 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
   return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
 }
 
-export function PageHero({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
-  return <section className="page-hero"><div className="container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p><div className="page-hero-line" /></div></section>;
+export function PageHero({ eyebrow, title, description, imageSrc, imageAlt, visualLabel, visualIcon: VisualIcon = BarChart3 }: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  visualLabel?: string;
+  visualIcon?: LucideIcon;
+}) {
+  return (
+    <section className="page-hero">
+      <div className="container page-hero-grid">
+        <div className="page-hero-copy">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </div>
+        {imageSrc ? (
+          <figure className="page-hero-visual page-hero-photo">
+            <img src={imageSrc} alt={imageAlt ?? ""} />
+            <figcaption><span>{visualLabel ?? "Business intelligence, made practical"}</span><ArrowUpRight size={18} aria-hidden="true" /></figcaption>
+          </figure>
+        ) : (
+          <div className="page-hero-visual page-hero-illustration" aria-hidden="true">
+            <div className="page-hero-illustration-head">
+              <span className="page-hero-illustration-icon"><VisualIcon size={23} strokeWidth={1.8} /></span>
+              <div><small>DRUAXIS BUSINESS INTELLIGENCE</small><strong>{visualLabel ?? "From data to decisions"}</strong></div>
+              <span className="page-hero-status" />
+            </div>
+            <div className="page-hero-illustration-chart">
+              <div><span>Connected business signals</span><strong>Clarity over time</strong></div>
+              <svg viewBox="0 0 420 150" preserveAspectRatio="none">
+                <path className="page-hero-chart-grid" d="M0 25H420M0 75H420M0 125H420" />
+                <path className="page-hero-chart-fill" d="M0 125C45 117 48 93 92 101S150 68 190 82 247 53 280 66 345 22 420 29V150H0Z" />
+                <path className="page-hero-chart-line" d="M0 125C45 117 48 93 92 101S150 68 190 82 247 53 280 66 345 22 420 29" />
+              </svg>
+            </div>
+            <div className="page-hero-illustration-tags"><span>Connected data</span><ArrowRight size={15} /><span>Clear next steps</span></div>
+          </div>
+        )}
+        <div className="page-hero-line" />
+      </div>
+    </section>
+  );
 }
 
 export function Dashboard() {
