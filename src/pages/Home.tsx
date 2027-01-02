@@ -138,7 +138,6 @@ export default function Home() {
         <FlowCanvas paused={motionPaused} />
         <div className="container home-hero-grid">
           <div className="home-hero-copy home-reveal-item">
-            <p className="home-hero-note">Better manufacturing starts with a better question</p>
             <h1>What do you wish you could make better about your manufacturing business?</h1>
             <p className="home-hero-answer">DRUAXIS probably solves it.</p>
             <p className="home-hero-text">We connect manufacturing expertise, financial leadership, and advanced analytics to help you find a practical path to better performance.</p>
